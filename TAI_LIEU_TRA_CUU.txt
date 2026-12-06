@@ -1,0 +1,181 @@
+=====================================================================
+ TÀI LIỆU TRA CỨU - MOD TU TIÊN (Fabric 1.21.11)
+=====================================================================
+Cập nhật sau MỖI hiệu ứng xong: SKILL_LOG.txt (chi tiết chiêu) + file này (tra cứu chung).
+Phiên bản tài liệu: sau hiệu ứng #4 (Tát Đậu Thành Binh)
+
+---------------------------------------------------------------------
+1. TỔNG QUAN
+---------------------------------------------------------------------
+- Nền tảng: Fabric, Minecraft 1.21.11, Yarn 1.21.11+build.4, Java 21
+- Mod id: tutien | Gói mã: com.tutien
+- Chỉ cần cài mod ở server (hoặc singleplayer); hiệu ứng vẽ bằng hạt server gửi xuống,
+  không có mã client riêng. Người chơi cần resource của mod để thấy tên/icon sách/âm thanh.
+- Vật phẩm: Thiên Thư Công Pháp (tutien:skill_book), chứa TẤT CẢ chiêu thức.
+  Chuột phải = tung chiêu | Shift + chuột phải = đổi chiêu (chọn lưu trong vật phẩm).
+- Lấy sách: /give @s tutien:skill_book (hoặc tab Công cụ trong Creative)
+
+---------------------------------------------------------------------
+2. DANH SÁCH CHIÊU THỨC
+---------------------------------------------------------------------
+ # | Tên (Hán)               | id                       | Hồi chiêu | Sát thương tối đa
+ 1 | Chu Thiên Tứ Cực Trận   | chu_thien_tu_cuc_tran    | 20 giây   | ~46 (23 tim), bán kính 9
+   |  周天四极阵              |                          |           | (chi tiết: SKILL_LOG.txt)
+ 2 | Vạn Kiếm Quy Tông       | van_kiem_quy_tong        | 25 giây   | ~45 (22 tim), nhắm điểm nhìn
+   |  万剑归宗  (thần thông)  |                          |           | 48 phi kiếm + thiên kiếm khổng lồ
+ 3 | Phật Nộ Hỏa Liên        | phat_no_hoa_lien         | 30 giây   | ~40 (20 tim) + thiêu đốt, nhắm điểm nhìn
+   |  佛怒火莲  (hỏa hệ)      |                          |           | sen lửa 3 tầng cánh nở rồi nổ, bán kính 9.5
+ 4 | Tát Đậu Thành Binh      | tat_dau_thanh_binh       | 35 giây   | ~45.5 (22 tim) + làm chậm II, nhắm điểm nhìn
+   |  撒豆成兵  (triệu binh)  |                          |           | 24 linh binh + đại tướng + pháp tướng, bán kính 9
+
+---------------------------------------------------------------------
+3. CẤU TRÚC DỰ ÁN
+---------------------------------------------------------------------
+ build.gradle, gradle.properties, settings.gradle   Cấu hình build, phiên bản
+ src/main/resources/fabric.mod.json                  Khai báo mod
+ src/main/java/com/tutien/
+   TuTienMod.java        Điểm khởi động, đăng ký mọi thứ
+   ModSounds.java        Các slot giọng đọc (SoundEvent)
+   item/ModItems.java, ModComponents.java, SkillBookItem.java
+                         Sách kỹ năng, lưu chiêu đang chọn, xử lý chuột phải
+   skill/Skill.java      Giao diện chiêu thức
+   skill/Skills.java     DANH SÁCH chiêu (thêm chiêu mới vào đây)
+   skill/ChuThienTuCucTran.java   Chiêu #1
+   skill/VanKiemQuyTong.java      Chiêu #2 (phi kiếm, nhắm bằng tia nhìn)
+   skill/PhatNoHoaLien.java       Chiêu #3 (sen lửa nở rồi nổ, hỏa hệ)
+   skill/TatDauThanhBinh.java     Chiêu #4 (rải đậu hóa binh, bao vây, pháp tướng trấn thế)
+   skill/Combat.java              Gây sát thương khu vực dùng chung (chiêu mới nên dùng; có bản thiêu đốt, có slowArea làm chậm)
+   fx/Fx.java            Bộ vẽ hạt: vòng, cung, sao, vạch, quẻ, xoắn ốc, sét
+   fx/Warrior.java       Vẽ linh binh bằng hạt: khiên, thương, cung thủ, đại tướng/pháp tướng (dùng cho chiêu #4)
+   fx/Snd.java           Phát âm thanh gốc theo id, hoặc slot giọng
+   fx/Timeline.java, Timelines.java   Chạy hiệu ứng theo từng tick
+ src/main/resources/assets/tutien/
+   items/, models/item/, textures/item/   Hiển thị sách
+   lang/en_us.json, vi_vn.json            Tên vật phẩm
+   sounds.json                            Khai báo giọng đọc
+   sounds/voice/cttc_l1..l4.ogg           Giọng đọc chiêu #1
+ tools/voice_process.py, voice_raw/, tools/voice_alt_hung/   Xử lý giọng, bản cũ (xem mục 6)
+
+---------------------------------------------------------------------
+4. BỘ VẼ HẠT (Fx.java) - DÙNG LẠI CHO CHIÊU MỚI
+---------------------------------------------------------------------
+ ring(...)      Vòng tròn, tham số sweep 0..1 = tự vẽ dần
+ arc(...)       Cung tròn từ góc a0 đến a1
+ line(...)      Đoạn thẳng, tham số prog 0..1 = vẽ dần
+ star(n,k)      Sao {n/k}: (6,2) lục giác sao | (8,3) bát giác sao | (4,1) hình vuông
+ ticks(...)     Vạch vân giữa hai bán kính
+ trigram(...)   Một quẻ (3 hào), bits: bit0 = hào trong cùng, 1 = dương, 0 = âm
+ helix(...)     Cột sáng xoắn ốc
+ bolt(...)      Tia sét gấp khúc
+ dust(...)      1 hạt màu (RGB 0xRRGGBB, kích cỡ 0.01-4)
+ sword(...)     Một thanh phi kiếm: thân từ base theo hướng dir, chuôi ngang, mũi kiếm lấp lánh
+ ringN(...)     Vòng tròn trên mặt phẳng bất kỳ (phép tuyến n): vòng nghiêng, vòng dựng đứng
+ shell(...)     Vỏ cầu bằng hạt (quả cầu lửa, năng lượng); basis(n): 2 vector vuông góc n
+ petal(...)     Một cánh sen: viền 2 bên + gân giữa, tham số open (góc nở), curl (độ cong)
+ Tham số fade (0..1): xác suất vẽ từng hạt, dùng để cho trận "tan dần".
+ Tham số step: khoảng cách giữa các hạt (nhỏ = dày = nặng mạng).
+ Mẹo hiệu năng: vẽ lại mỗi 2 tick là đủ (hạt dust sống ~0.5-2 giây).
+
+ Quẻ Bát Quái (thứ tự trong mã): Càn(7) Đoài(3) Ly(5) Chấn(1) Tốn(6) Khảm(2) Cấn(4) Khôn(0)
+ Tứ Tượng (hướng): Đông-Thanh Long (xanh lục 0x39FF8E) | Nam-Chu Tước (đỏ cam 0xFF5A1F)
+                   Tây-Bạch Hổ (trắng 0xF2F4FF) | Bắc-Huyền Vũ (xanh lam 0x4F6BFF)
+ Hệ toạ độ Minecraft: +X = Đông, +Z = Nam.
+
+---------------------------------------------------------------------
+5. ÂM THANH
+---------------------------------------------------------------------
+ a) Hiệu ứng: xếp lớp từ âm thanh gốc Minecraft qua Snd.play("id", âm lượng, cao độ).
+    Âm lượng > 1 làm nghe được xa hơn (vol 3 ~ 48 block). Cao độ thấp (0.4-0.8) = trầm hùng.
+    Id đã dùng ở chiêu #1: block.beacon.activate, block.bell.resonate, block.bell.use,
+    block.anvil.land, block.amethyst_block.resonate, block.respawn_anchor.charge,
+    block.beacon.power_select, block.beacon.ambient, block.beacon.deactivate,
+    block.end_portal_frame.fill, entity.evoker.prepare_summon/cast_spell/prepare_attack,
+    entity.illusioner.prepare_mirror, entity.warden.sonic_charge,
+    entity.lightning_bolt.impact/thunder, entity.generic.explode,
+    entity.dragon_fireball.explode, item.trident.thunder
+    (chiêu #2) item.trident.return/throw/hit/riptide_3, block.amethyst_block.chime,
+    item.mace.smash_ground_heavy
+    (chiêu #3) item.firecharge.use, entity.blaze.shoot, entity.ghast.shoot, block.fire.ambient,
+    block.fire.extinguish, entity.ender_dragon.growl, entity.dragon_fireball.explode
+    (chiêu #4) event.raid.horn, block.note_block.basedrum/bass/snare, entity.iron_golem.step/attack,
+    item.armor.equip_iron/chain/netherite, item.crossbow.shoot, entity.arrow.shoot/hit, entity.experience_orb.pickup,
+    entity.player.attack.sweep/strong, entity.warden.sonic_boom, block.grass.place
+ b) Giọng đọc tiếng Trung: slot ModSounds.VOICE_* -> sounds.json -> file .ogg.
+    Slot hiện có: voice.chu_thien_tu_cuc.l1-4 (file cttc_l1-4.ogg), voice.van_kiem_quy_tong.l1-4 (vkqt_l1-4.ogg, đã có giọng),
+    voice.phat_no_hoa_lien.l1-4 (pnhl_l1-4.ogg, hiện là file tạm im lặng; tạo bằng tools/make_voice_pnhl.sh)
+    voice.tat_dau_thanh_binh.l1-4 (tdtb_l1-4.ogg, hiện là file tạm im lặng; tạo bằng tools/make_voice_tdtb.sh)
+    Mỗi chiêu mới: thêm slot trong ModSounds.java, thêm mục trong sounds.json, thêm file .ogg.
+ c) Yêu cầu file âm thanh: .ogg Vorbis, MONO (stereo sẽ không nghe theo vị trí).
+ d) Bản quyền: không dùng audio cắt từ phim. Dùng giọng AI / tự thu / có giấy phép.
+
+-------------------------------------------------------------------------------------------------------------------------------------
+6. XỬ LÝ GIỌNG ĐỌC
+---------------------------------------------------------------------
+ Tạo giọng gốc (Termux): pip install edge-tts ; pkg install ffmpeg
+   edge-tts --voice zh-CN-YunjianNeural --rate=-10% --pitch=-15Hz --text "..." --write-media a.mp3
+   ffmpeg -i a.mp3 -ac 1 -c:a libvorbis cttc_lN.ogg   -> bỏ vào voice_raw/
+ Xử lý: python3 tools/voice_process.py <preset> voice_raw src/main/resources/assets/tutien/sounds/voice
+   (cần Python + numpy + scipy + ffmpeg)
+ Preset:
+   vuonglam (đang dùng): lạnh lùng, trầm ổn, nói chậm 10%, hạ 2 nửa cung, sub nhẹ, bớt âm cao,
+                         vang ngắn, tiếng đập tiết chế (hệ số 0.25 / 0.30 / 0.40 / 0.60)
+   hung: dày giọng 2 lớp (hạ 3 và 3.6 nửa cung) + sub mạnh, vang đại điện, đập mạnh (0.55-1.0)
+         -> bản dựng sẵn ở tools/voice_alt_hung/
+ Giọng chiêu #2 (ĐÃ LỒNG, phong cách Vương Lâm = preset vuonglam): 4 file gốc vkqt_l1..l4.ogg nằm ở voice_raw/, đã chạy
+   python3 tools/voice_process.py vuonglam voice_raw src/main/resources/assets/tutien/sounds/voice vkqt
+   (đối số cuối = tiền tố tên file; mặc định cttc). Muốn bản hùng hồn: thay vuonglam bằng hung.
+ LỊCH PHÁT GIỌNG: mỗi câu dài 2-3 giây nên PHẢI tách mốc phát giọng khỏi mốc hiệu ứng, kẻo các câu đè nhau.
+   Mỗi chiêu có hằng số V_L2, V_L3, V_L4 (tick) ở đầu class. Cách đặt: đo độ dài từng file (ffprobe), đặt câu sau
+   bắt đầu khi câu trước vừa hết; chữ cuối câu 4 rơi đúng khoảnh khắc đòn đánh cuối.
+ Chỉnh: sửa dict PRESETS trong script (p1, p2, sub, tempo, bass, treble, comp, echo, strengths...)
+ Mẹo giống Vương Lâm hơn: đọc chậm, ít nhấn, ngắt ngắn; thử --rate=-20% --pitch=-20Hz khi tạo
+ giọng gốc, hoặc thử voice zh-CN-YunxiNeural (trẻ, điềm tĩnh) rồi chạy preset vuonglam.
+ Giống tuyệt đối giọng diễn viên chỉ có khi tự thu / thuê người lồng tiếng.
+
+-----
+7. THUẬT NGỮ THAM KHẢO (để đặt tên chiêu mới)
+---------------------------------------------------------------------
+ Trận/Pháp: pháp trận (阵), kết giới (结界), phong ấn (封印), thần thông (神通), thuật pháp (法术)
+ Bảo vật: pháp bảo (法宝), phi kiếm (飞剑), linh khí (灵器), thần khí (神器), đỉnh (鼎), chuông (钟)
+ Nguyên tố: Ngũ Hành - Kim, Mộc, Thủy, Hỏa, Thổ (金木水火土)
+ Thiên địa: Thiên Lôi (天雷), Cửu Tiêu (九霄), Cửu U (九幽), Tinh Thần (星辰), Âm Dương (阴阳)
+ Cảnh giới tu luyện: Luyện Khí, Trúc Cơ, Kim Đan, Nguyên Anh, Hóa Thần, Luyện Hư, Hợp Thể, Đại Thừa
+ Thần thú: Thanh Long, Bạch Hổ, Chu Tước, Huyền Vũ, Kỳ Lân, Phượng Hoàng
+ Ý tưởng chiêu tiếp theo: Vạn Kiếm Quy Tông (kiếm trận), Ngũ Hành Phong Ấn, Huyền Vũ Hộ Thể,
+ Cửu U Hỏa Liên, Tinh Thần Biến, Kim Đan Bạo Phá.
+
+---------------------------------------------------------------------
+8. QUY TRÌNH THÊM CHIÊU MỚI (checklist)
+---------------------------------------------------------------------
+ [ ] Tạo class mới trong skill/, implements Skill (id, tên, Hán tự, hồi chiêu, cast)
+ [ ] Thêm vào Skills.ALL
+ [ ] Tạo Timeline: vẽ hạt bằng Fx, âm thanh bằng Snd, sát thương bằng damage()
+ [ ] Thêm slot giọng (ModSounds) + sounds.json + 4 file .ogg (nếu có giọng)
+ [ ] Đặt thông số cân bằng thành hằng số ở đầu class
+ [ ] Cập nhật SKILL_LOG.txt: tên, Hán tự, sát thương, kỹ năng, đã làm gì, âm thanh, file liên quan
+ [ ] Cập nhật TAI_LIEU_TRA_CUU.txt: bảng chiêu (mục 2), âm thanh (mục 5), cấu trúc (mục 3)
+ [ ] Kiểm tra: build, vào game, thử chiêu, xem log lỗi
+
+---------------------------------------------------------------------
+9. BUILD & LỖI THƯỜNG GẶP
+---------------------------------------------------------------------
+ Build: ./gradlew build   -> file jar ở build/libs/ (dùng file không có đuôi -sources)
+ Chạy thử: ./gradlew runClient
+ - Báo thiếu phiên bản Fabric/Yarn: cập nhật gradle.properties theo https://fabricmc.net/develop
+ - Báo "cannot find symbol" ở hàm Minecraft: tên hàm Yarn khác phiên bản, gửi log để sửa
+ - Không thấy hạt xa: hạt thường chỉ hiện trong ~32 block
+ - Giật khi tung chiêu: tăng step trong Fx (hạt thưa hơn) hoặc đổi emit mỗi 3 tick
+ - Không nghe giọng: kiểm tra tên file khớp sounds.json, là .ogg mono
+ - Sát thương lên người chơi khác: hiện tại trúng mọi sinh vật trừ người tung chiêu
+
+---------------------------------------------------------------------
+10. TRẠNG THÁI & VIỆC CÒN LẠI
+---------------------------------------------------------------------
+ - Chiêu #1: đã viết mã, đã gắn giọng, đã chỉnh lịch giọng (hết đè nhau), CHƯA build/thử trong game
+ - Chiêu #2: đã viết mã, ĐÃ LỒNG giọng vkqt_l1-4 (preset vuonglam), đã sửa lỗi kiếm đứng khựng, CHƯA build/thử trong game
+ - Chiêu #3: đã viết mã + đăng ký; giọng pnhl_l1-4.ogg đang là file tạm im lặng, chờ tạo giọng; mốc phát giọng là ước tính
+ - Chiêu #4: đã viết mã + đăng ký; đã biên dịch thử/mô phỏng với API giả (không lỗi, sát thương khớp 45.5); giọng tdtb_l1-4.ogg
+   đang là file tạm im lặng, chờ tạo giọng (bash tools/make_voice_tdtb.sh); CHƯA build/thử trong game
+ - Chiêu #2 nhắm bằng tia nhìn tối đa 40 block; nhìn lên trời thì kiếm rơi xuống mặt đất dưới điểm đó
+ - Chưa có công thức chế tạo sách (hiện lấy bằng lệnh)
+ - Chưa có thanh linh lực/tiêu hao (có thể thêm cùng hệ cảnh giới)

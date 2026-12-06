@@ -1,0 +1,327 @@
+=====================================================================
+ NHẬT KÝ HIỆU ỨNG - MOD TU TIÊN (Fabric 1.21.11)
+=====================================================================
+Cách dùng: /give @s tutien:skill_book  (hoặc tab Công cụ trong Creative)
+ - Chuột phải: tung chiêu đang chọn
+ - Shift + chuột phải: đổi chiêu (hiện tên ở thanh action bar)
+
+---------------------------------------------------------------------
+ CHIÊU 1: 周天四极阵 - CHU THIÊN TỨ CỰC TRẬN
+---------------------------------------------------------------------
+Loại: Pháp trận 4 tầng, tung tại vị trí người dùng
+Hồi chiêu: 20 giây (400 tick)
+Tổng thời gian: ~13 giây (262 tick), tung xong đánh giá trận tự tan
+
+SÁT THƯƠNG (loại ma pháp, tính cho mọi sinh vật trừ người tung; bán kính 9 block)
+ - Phong Địa (giây 4.5): Làm chậm II trong 5 giây, bán kính 11 block
+ - Tầng 3, 4 đợt xung kích (giây 7.5 / 8.25 / 9 / 9.75): 4 sát thương mỗi đợt = 16
+ - Tầng 4, Lôi Giáng (giây 11): 30 sát thương ở tâm, giảm dần còn 12 ở mép
+   + hất văng ra ngoài và lên cao
+ => Đứng yên trong trận từ đầu đến cuối: tối đa ~46 sát thương (23 tim)
+
+TẦNG 1 - Thái Cực Đại Trận (太极大阵) - mặt đất, bán kính 9
+ - Giây 0: vòng tròn pháp thuật lớn nhất tự vẽ quanh người dùng (vàng kim, 2 vòng)
+ - Giây 0.7-2.2: vòng xanh ngọc, lục giác sao, 48 vạch vân, vòng tâm bát giác sao
+ - Giây 2.2-3.7: 4 vòng tròn nhỏ (bán kính 3.2) xuất hiện từ tâm vòng lớn, toả ra
+   Đông/Nam/Tây/Bắc rồi bao quanh vòng lớn (mỗi vòng cách nhau 0.3 giây, có dấu vết
+   hạt lúc bay, nổ hạt + âm chuông khi đến vị trí)
+ - Màu 4 vòng nhỏ theo Tứ Tượng: Đông xanh lục (Thanh Long), Nam đỏ cam (Chu Tước),
+   Tây trắng (Bạch Hổ), Bắc xanh lam (Huyền Vũ)
+ - Giây 4.5: sóng xung kích trắng lan ra, làm chậm kẻ địch
+
+TẦNG 2 - Bát Quái Linh Văn (八卦灵纹) - bay lên cao 3 block, bán kính 6.4
+ - Giây 5-6.5: vòng tím nổi lên từ mặt đất, kèm 8 sợi chỉ sáng nối xuống đất
+ - 2 vòng, bát giác sao {8/3}, vạch vân, quay ngược chiều tầng 1
+ - 8 quẻ (Càn, Đoài, Ly, Chấn, Tốn, Khảm, Cấn, Khôn) xếp quanh vòng, quay theo trận
+
+TẦNG 3 - Tứ Tượng Thần Quang (四象神光) - cao 6 block, bán kính 4.4
+ - Giây 6.5-8: 4 cung tròn 4 màu Tứ Tượng quay, vuông sao ở giữa, hạt phù chú
+ - 4 cột sáng xoắn ốc mọc lên từ 4 vòng nhỏ, nối bằng tia sáng vào tâm tầng 3
+ - 4 đợt xung kích gây sát thương (xem trên)
+
+TẦNG 4 - Thiên Lôi Chi Nhãn (天雷之眼) - cao 9 block, bán kính 2.8
+ - Giây 8-9.5: vòng trắng-vàng quay nhanh, lục giác sao
+ - Giây 9.25-11: cầu lôi tụ năng lượng lớn dần, tia sét bắn xuống tầng 3, âm vang tăng
+ - Giây 11: Lôi Giáng - cột sét trắng đánh xuống tâm trận, sóng xung kích 2 lớp lan
+   ra, hạt nổ và pháo hoa, sát thương + hất văng
+ - Giây 11.4-13: toàn trận tan rã dần (hạt thưa dần rồi biến mất)
+
+ÂM THANH (xếp lớp bằng âm thanh gốc Minecraft, chỉnh cao độ để trầm hùng)
+ - Mở trận: beacon + chuông trầm + evoker niệm chú
+ - Vòng nhỏ: tiếng vút khi bay, chuông + đe khi đến nơi
+ - Mỗi tầng có tiếng riêng; Lôi Giáng: sấm lớn + nổ + tam xoa + rồng nổ
+GIỌNG ĐỌC: 4 câu tiếng Trung (mỗi tầng 1 câu), phong cách Vương Lâm (Tiên Nghịch):
+ lạnh lùng, trầm ổn, nén lực, nói chậm rãi - uy lực nằm ở sự điềm tĩnh chứ không gào thét
+ - Giọng gốc edge-tts (zh-CN-YunjianNeural), hạ tông 2 nửa cung, nói chậm hơn 10%
+ - Lớp sub trầm nhẹ (hạ 1 quãng tám), giảm âm sắc cao cho lạnh, nén vừa, vang ngắn
+ - Tiếng đập trầm + chuông gong tiết chế ở đầu câu (nhẹ ở tầng 1, nặng dần, tầng 4 có sấm xa)
+ - Mono 44.1kHz, đỉnh -0.7 dB
+ Lưu ý: đây là mô phỏng PHONG CÁCH nhân vật bằng giọng AI, không phải giọng thật của diễn
+ viên lồng tiếng. Bản "hùng hồn" cũ vẫn giữ ở tools/voice_alt_hung/ (chép đè để đổi lại).
+
+LỜI NIỆM GỢI Ý (tự đặt, dùng để thu âm / làm giọng đọc)
+ Tầng 1: 周天四极，阵起！   (Zhōutiān sìjí, zhèn qǐ!)
+ Tầng 2: 八卦轮转，天地归一！ (Bāguà lúnzhuǎn, tiāndì guī yī!)
+ Tầng 3: 四象镇世，神光破邪！ (Sìxiàng zhèn shì, shénguāng pò xié!)
+ Tầng 4: 万雷归心，九霄·落！  (Wàn léi guī xīn, jiǔxiāo, luò!)
+
+LỊCH PHÁT GIỌNG (đã chỉnh ở lần kiểm tra #2, hằng số V_L2/V_L3/V_L4 trong ChuThienTuCucTran.java)
+ Mỗi câu niệm dài ~3 giây nhưng các tầng chỉ cách nhau 1.5 giây, nên trước đây 3 câu đè lên nhau.
+ Câu 1: giây 0.0  | Câu 2: giây 2.4 (hiện hết câu lúc tầng 2 nổi, giây 5) | Câu 3: giây 5.3 (kịp tầng 3, giây 6.5)
+ Câu 4: giây 8.5 (chữ cuối "落" rơi đúng lúc Lôi Giáng, giây 11). Hiệu ứng, sát thương KHÔNG đổi.
+
+FILE GIỌNG ĐỌC (đã gắn sẵn trong sounds.json)
+ assets/tutien/sounds/voice/cttc_l1.ogg ... cttc_l4.ogg
+ Muốn thay giọng khác: thay 4 file này (giữ tên, mono .ogg) hoặc chạy lại
+ tools/voice_process.py (xem TAI_LIEU_TRA_CUU.txt, mục 6).
+
+THÔNG SỐ CÂN BẰNG: đầu file skill/ChuThienTuCucTran.java (DMG_*, R1, SLOW_TICKS...)
+
+DANH SÁCH FILE LIÊN QUAN
+ src/main/java/com/tutien/TuTienMod.java
+ src/main/java/com/tutien/ModSounds.java
+ src/main/java/com/tutien/item/ModItems.java, ModComponents.java, SkillBookItem.java
+ src/main/java/com/tutien/skill/Skill.java, Skills.java, ChuThienTuCucTran.java
+ src/main/java/com/tutien/fx/Fx.java, Snd.java, Timeline.java, Timelines.java
+ src/main/resources/fabric.mod.json
+ src/main/resources/assets/tutien/{items,models/item,textures/item,lang}/..., sounds.json
+ src/main/resources/assets/tutien/sounds/voice/cttc_l1.ogg ... cttc_l4.ogg
+ tools/voice_process.py, tools/voice_alt_hung/, voice_raw/ (giọng gốc chưa xử lý)
+ TAI_LIEU_TRA_CUU.txt (tài liệu tra cứu chung)
+
+---------------------------------------------------------------------
+ CHIÊU 2: 万剑归宗 - VẠN KIẾM QUY TÔNG   (loại: Thần thông phi kiếm)
+---------------------------------------------------------------------
+Nhắm vào điểm đang nhìn (tối đa 40 block). Hồi chiêu: 25 giây (500 tick). Tổng: ~9.6 giây.
+
+SÁT THƯƠNG (ma pháp, trừ người tung chiêu)
+ - Kiếm Vũ: 6 đợt x 3.5 = 21 (giây 5.2 -> 7.2), bán kính 5.5 quanh điểm nhắm
+ - Thiên Kiếm Trấn Thế (giây 7.8): 24 ở tâm, giảm còn 10 ở mép (bán kính 6.5), hất văng
+ => Đứng yên trong vùng từ đầu đến cuối: tối đa ~45 sát thương (22 tim)
+
+GIAI ĐOẠN
+ 1. Triệu Kiếm (0-1.9s): 48 phi kiếm lần lượt hiện ra (bạc, chuôi vàng, đầu kiếm lấp lánh)
+    xếp 3 tầng hình phễu trên đầu người dùng, quay ngược chiều nhau; vòng kiếm trận vàng
+    tự vẽ dưới chân (vòng đôi + bát giác sao)
+ 2. Khoá Định (2.5-4s): mũi kiếm từ từ xoay chỉ vào mục tiêu, vòng trận xanh lam + bát giác
+    sao tự vẽ quanh điểm nhắm, tia linh khí nối từ người dùng đến mục tiêu, kiếm quay nhanh dần
+ 3. Vạn Kiếm Tề Phát (4.6-7.2s): 48 kiếm phóng lần lượt (thứ tự ngẫu nhiên) theo đường cong
+    lên cao rồi lao xuống, có vệt sáng; mỗi kiếm chạm đất nổ tia sáng, rải quanh mục tiêu
+ 4. Thiên Kiếm Trấn Thế (6-9.6s): thanh kiếm khổng lồ (dài 11 block, 4 cạnh trắng bạc,
+    đốc vàng, chuôi đồng, vòng ánh sáng quanh thân) dựng lên trên mục tiêu, giáng xuống, cắm
+    đất: sóng xung kích 2 lớp, 8 đường kiếm khí toả ra, nổ lớn, rồi tan dần
+
+ÂM THANH (xếp lớp từ âm gốc Minecraft): đinh ba thu về trầm, chuông ametit tăng dần, kiếm
+ phóng (đinh ba ném), kiếm chạm (đinh ba trúng), rền gió khi kiếm khổng lồ rơi, búa đập đất
+ + nổ + đe cho cú giáng.
+GIỌNG ĐỌC (4 câu, ĐÃ LỒNG GIỌNG THẬT từ file vkqt_l1..l4.ogg bạn gửi)
+ Phong cách VƯƠNG LÂM (Tiên Nghịch): xử lý bằng tools/voice_process.py preset "vuonglam" - lạnh lùng, trầm ổn,
+ nói chậm 10%, hạ 2 nửa cung, sub nhẹ, bớt âm cao, vang ngắn, tiếng đập tiết chế; mono 44.1kHz, đỉnh -0.9 dB.
+ File gốc: voice_raw/vkqt_l1..l4.ogg. Muốn hùng hồn hơn: chạy lại với preset hung.
+ Lưu ý: đây là mô phỏng PHONG CÁCH bằng giọng AI, không phải giọng thật của diễn viên lồng tiếng.
+ Lời niệm và thời điểm phát (hằng số V_L2/V_L3/V_L4 trong VanKiemQuyTong.java):
+ Câu 1 (giây 0.0):  万剑听令！          (Wàn jiàn tīng lìng!)        - lúc 48 phi kiếm bắt đầu hiện
+ Câu 2 (giây 1.5):  诸剑列阵，锁天定地！ (Zhū jiàn liè zhèn, suǒ tiān dìng dì!) - "锁天定地" rơi đúng lúc Khoá Định
+ Câu 3 (giây 4.3):  万剑归宗，破！      (Wàn jiàn guī zōng, pò!)      - "万剑归宗" khớp lúc kiếm đầu tiên phóng (4.6s)
+ Câu 4 (giây 6.4):  天剑，镇世！        (Tiān jiàn, zhèn shì!)        - "镇世" rơi đúng cú chém Thiên Kiếm (7.8s)
+ Các câu cách nhau đủ để không đè lên nhau (đã đo độ dài từng file).
+
+THÔNG SỐ CÂN BẰNG: đầu file skill/VanKiemQuyTong.java (DMG_*, R_HIT, R_STRIKE, RANGE, T_*)
+
+FILE LIÊN QUAN
+ skill/VanKiemQuyTong.java, skill/Combat.java (gây sát thương khu vực dùng chung)
+ fx/Fx.java (thêm hàm sword), skill/Skills.java, ModSounds.java
+ assets/tutien/sounds.json, assets/tutien/sounds/voice/vkqt_l1..l4.ogg
+
+
+---------------------------------------------------------------------
+ CHIÊU 3: 佛怒火莲 - PHẬT NỘ HỎA LIÊN   (loại: Thần thông hỏa hệ, ý tưởng từ Đấu Phá Thương Khung)
+---------------------------------------------------------------------
+Nhắm vào điểm đang nhìn (tối đa 30 block). Hồi chiêu: 30 giây (600 tick). Tổng: ~12 giây (240 tick).
+Hiệu ứng vẽ hoàn toàn bằng hạt màu tự pha (đỏ thẫm, cam, hổ phách, vàng, trắng), ít dựa vào hạt gốc Minecraft.
+
+SÁT THƯƠNG (ma pháp + thiêu đốt, trừ người tung chiêu)
+ - Hoa Nộ (4 đợt, giây 5.0 / 5.8 / 6.6 / 7.4): 3 sát thương mỗi đợt = 12, bán kính 7, thiêu 3 giây mỗi đợt
+ - Hỏa Liên Bạo (giây 8.8): 28 ở tâm, giảm còn 10 ở mép (bán kính 9.5), hất văng + thiêu 6 giây
+ => Đứng yên trong vùng từ đầu đến cuối: tối đa ~40 sát thương (20 tim), chưa tính lửa thiêu (~1 tim/giây)
+
+GIAI ĐOẠN
+ 1. Ngưng Hỏa (0-2.2s): quả cầu lửa lớn dần trước mặt người dùng (vỏ hạt cam-vàng, lõi trắng), 3 vòng
+    lửa nghiêng quay ngược chiều nhau quanh quả cầu, năng lượng đỏ hội tụ từ xa vào, dưới chân tự vẽ
+    vòng tròn lục giác sao màu cam-vàng.
+ 2. Phi Hỏa (2.2-3.6s): quả cầu bay theo cung parabol tới điểm nhắm, vệt đuôi đổi màu hổ phách - đỏ - đỏ thẫm,
+    tia lửa nhỏ rơi dọc đường bay.
+ 3. Liên Khai (3.6-7.6s): chạm đất nổ lửa + sóng xung kích, 3 tầng cánh sen mọc lên rồi nở dần từ nụ:
+    ngoài 14 cánh đỏ thẫm (dài 5.2), giữa 10 cánh cam (4.0), trong 8 cánh vàng (2.8); mỗi cánh vẽ viền
+    hai bên + gân giữa, đầu cánh cong lên; ba tầng quay ngược chiều nhau. Giữa là nhụy: hai cột xoắn ốc lửa
+    cao dần. Dưới đất là vòng đại trận vàng (bán kính 8) + bát giác sao + 36 vạch vân; tàn lửa bay lên liên tục.
+ 4. Phật Nộ (7.6-8.8s): các cánh sen khép lại thành nụ, vòng trận co dần, các tia sáng vàng-cam từ rìa
+    trận kéo vào tâm, cầu sáng trắng-vàng lớn dần trên đỉnh nụ, âm thanh dồn nén tăng dần.
+ 5. Hỏa Liên Bạo (8.8-10.3s): nổ lớn - 3 sóng xung kích (trắng, cam, đỏ thẫm), cột lửa xoắn ốc cao 14 block
+    có trụ sáng trắng ở giữa, 12 tia lửa toả ra dài 11 block, 14 cánh sen vỡ bay ra theo cung parabol;
+    sau đó mưa tàn lửa rơi xuống (~10-12s) rồi tắt dần.
+
+ÂM THANH (xếp lớp từ âm gốc Minecraft): lửa cháy tăng dần + neo hồi sinh nạp (ngưng hỏa), ghast bắn (phi hỏa),
+ nổ + chuông chùa (liên khai), 4 tiếng chuông tăng dần mỗi đợt Hoa Nộ, tiếng hú rồng + sonic nạp (phật nộ),
+ nổ lớn + búa đập đất + sấm + chuông cộng hưởng (bạo).
+GIỌNG ĐỌC (4 câu, slot đã gắn; ĐÃ LỒNG GIỌNG pnhl_l1..l4.ogg, xem mục CẬP NHẬT GIỌNG cuối file)
+ Câu 1 (giây 0.0):  异火汇聚！            (Yìhuǒ huìjù!)               - lúc quả cầu lửa bắt đầu hình thành
+ Câu 2 (giây 1.8):  佛怒火莲，开！        (Fó nù huǒlián, kāi!)        - "开" rơi lúc quả cầu chạm đất, sen nở (3.6s)
+ Câu 3 (giây 4.4):  红莲业火，焚尽八荒！  (Hónglián yèhuǒ, fénjìn bāhuāng!) - lúc sen nở rộ, đợt Hoa Nộ đầu tiên
+ Câu 4 (giây 7.4):  佛怒，灭世！          (Fó nù, miè shì!)            - "灭世" rơi đúng lúc bạo (8.8s)
+ Các mốc trên là ƯỚC TÍNH (câu dài ~1.5-3 giây). Khi có file thật: đo độ dài (ffprobe) rồi chỉnh V_L1..V_L4
+ (tick) ở đầu skill/PhatNoHoaLien.java sao cho các câu không đè nhau.
+ TẠO GIỌNG (phong cách Vương Lâm, preset vuonglam): chạy trong Termux tại thư mục gốc dự án
+   bash tools/make_voice_pnhl.sh      (cần pkg install ffmpeg python python-numpy scipy ; pip install edge-tts)
+ Hoặc tự gửi 4 file gốc pnhl_l1..l4.ogg (mono) để mình xử lý và xếp lịch như chiêu trước.
+
+THÔNG SỐ CÂN BẰNG: đầu file skill/PhatNoHoaLien.java (DMG_*, R_HIT, R_BLAST, RANGE, BURN_*, T_*, V_L*)
+
+FILE LIÊN QUAN
+ skill/PhatNoHoaLien.java, skill/Combat.java (thêm bản có thiêu đốt), skill/Skills.java
+ fx/Fx.java (thêm basis, ringN, shell, petal), ModSounds.java (slot VOICE_PNHL_L1..L4)
+ assets/tutien/sounds.json, assets/tutien/sounds/voice/pnhl_l1..l4.ogg (tạm im lặng), tools/make_voice_pnhl.sh
+
+---------------------------------------------------------------------
+ KIỂM TRA LẠI 2 CHIÊU (lần #2) - lỗi đã fix
+---------------------------------------------------------------------
+ 1. Chu Thiên Tứ Cực Trận - giọng đè nhau
+    Nguyên nhân: câu 2, 3, 4 phát cùng lúc tầng 2, 3, 4 hiện (cách nhau 1.5 giây) trong khi mỗi câu ~3 giây
+                 => câu 2 chồng câu 3 khoảng 1.5 giây, câu 3 chồng câu 4 khoảng 1.8 giây.
+    Đã sửa: tách mốc phát giọng khỏi mốc hiệu ứng (V_L2=48, V_L3=106, V_L4=170 tick). File: skill/ChuThienTuCucTran.java
+ 2. Vạn Kiếm Quy Tông - giọng (mới lồng) cũng được xếp lịch như trên (V_L2=30, V_L3=86, V_L4=128 tick).
+    File: skill/VanKiemQuyTong.java
+ 3. Vạn Kiếm Quy Tông - phi kiếm đứng khựng giữa chừng
+    Nguyên nhân: biến quay (spin) chỉ tăng khi t < T_LAUNCH (giây 4.6); sau đó kiếm chưa phóng bị đứng im
+                 trên không trong khi các kiếm khác đang phóng (kéo dài tới giây 6.6).
+    Đã sửa: quay tiếp tới hết đợt phóng (t < T_LAUNCH + LAUNCH_SPAN). File: skill/VanKiemQuyTong.java
+ 4. Đã đối chiếu sát thương, mốc thời gian, tên âm thanh, thứ tự đăng ký trong mã với bản mô tả ở trên: KHỚP.
+ 5. Chưa thể biên dịch tại đây (không tải được Minecraft). Đã soát tay: cân ngoặc, tên hàm Yarn 1.21.11,
+    phiên bản Fabric/Loom/Yarn trong gradle.properties khớp bộ phiên bản công bố cho 1.21.11. Nếu build báo lỗi, gửi log.
+ Lưu ý nặng máy: chiêu 1 vẽ ~500 hạt/tick lúc đỉnh điểm; máy yếu thì tăng step trong Fx hoặc đổi emit sang mỗi 3 tick.
+
+---------------------------------------------------------------------
+ CHIÊU 4: 撒豆成兵 - TÁT ĐẬU THÀNH BINH   (loại: Thần thông triệu binh, ý tưởng từ Tiên Nghịch)
+---------------------------------------------------------------------
+Nhắm vào điểm đang nhìn (tối đa 30 block). Nếu điểm nhắm gần hơn 10 block thì trận đặt ở 10 block phía trước
+(để quân không đè lên người tung). Hồi chiêu: 35 giây (700 tick). Tổng: ~14.5 giây (290 tick).
+Hiệu ứng vẽ hoàn toàn bằng hạt màu tự pha (vàng đồng, ngọc bích, đỏ thẫm, trắng); binh sĩ được dựng từ hạt, không dùng texture.
+
+SÁT THƯƠNG (ma pháp, trừ người tung chiêu; tâm trận = điểm nhắm)
+ - Vây Khốn (giây 7.0): Làm chậm II trong 6 giây, bán kính 9.5 block, không gây sát thương
+ - Tiễn Vũ: bắn ở giây 7.3 / 7.9 / 8.5, tên rơi sau 0.7 giây (tick 160 / 172 / 184 = giây 8.0 / 8.6 / 9.2):
+   3 đợt x 3.5 = 10.5, bán kính 6.5
+ - Thương Xung (tick 178 / 186 / 194): 3 đợt x 3.0 = 9, bán kính 5.5
+ - Thiên Binh Pháp Tướng Trấn Thế (giây 12.3 = tick 246): 26 ở tâm, giảm còn 9 ở mép (bán kính 9), hất văng + lên cao
+ => Đứng yên ở tâm từ đầu đến cuối: tối đa ~45.5 sát thương (22 tim). (Đã chạy mô phỏng: tổng đúng 45.5.)
+
+GIAI ĐOẠN
+ 1. Ngưng Đậu (0-1.6s): ở tay hiện quả cầu ngọc nhỏ, 14 hạt linh đậu (vàng + xanh lá) quay quanh trên 2 vòng
+    nghiêng ngược chiều, linh khí ngọc bích và vàng hội tụ vào tay. Dưới chân tự vẽ vòng vàng + ngọc, ngũ giác sao
+    (Ngũ Hành), 40 vạch vân.
+ 2. Tát Đậu (1.6-3.6s): 24 hạt đậu vàng bay theo cung parabol từ tay ra vị trí của từng binh, có vệt đuôi đổi màu
+    (hổ phách -> xanh lá -> ngọc). Đậu được tát lần lượt theo vòng tròn quanh tâm trận (quét một vòng 360 độ).
+ 3. Hóa Binh (2.6-6.3s): mỗi hạt đậu chạm đất nảy mầm (thân + 2 lá), nổ hạt, vòng ngọc + vòng vàng lan ra, cột sáng
+    xoắn ốc 2 màu mọc lên, rồi binh sĩ hiện dần từ chân lên đầu kèm tiếng giáp chạm nhau.
+    24 linh binh chia 2 vòng quanh tâm trận, quay mặt vào tâm:
+      - Vòng ngoài (bán kính 8.5): 12 CUNG THỦ (cung gỗ, dây cung, tên vàng)
+      - Vòng trong (bán kính 5.5): 6 KHIÊN BINH (khiên tròn 2 lớp + kiếm) xen kẽ 6 THƯƠNG BINH (thương đỏ tua, mũi trắng)
+    Mỗi binh: giày, 2 chân bước được, giáp thân, vai ngọc, mũ giáp có lông đỏ, mắt trắng, vòng ngọc quang dưới chân.
+    ĐẠI TƯỚNG (cao 1.7 lần): hạt đậu vàng lớn bay riêng (giây 3.1), cột sáng + sóng vàng khi chạm đất, hiện hình
+    dần giây 4.8-6.3; cầm kích trăng non, áo choàng đỏ, cờ lệnh (cán vàng, lá cờ đỏ viền vàng, bay phấp phới);
+    chỉ kích về phía trước mỗi lúc ra lệnh bắn tên / đâm thương.
+    Dưới đất: Binh Trận 12 cánh (2 vòng vàng + ngọc, sao 12 cánh {12/5}, 48 vạch vân, ngũ giác sao ở vòng trong).
+ 4. Hành Quân (6.2-9s): tiếng tù và chiến (giây 6.2), trống trận dồn dập, 2 vòng quân tiến vào khép dần
+    (ngoài 8.5 -> 7.0, trong 5.5 -> 3.2), binh bước chân, bụi mây dưới chân, tiếng bước giáp.
+    Vòng đỏ Vây Khốn hiện ra dưới đất (bán kính 6.5), kẻ địch bị làm chậm.
+    Tiễn Vũ: 12 cung thủ kéo cung dần rồi bắn 3 loạt; mỗi mũi tên bay theo cung parabol, có vệt sáng ngọc,
+    trúng đất nổ tia sáng + vòng vàng nhỏ.
+ 5. Xung Trận (8.9-9.8s): 3 đợt - thương binh phóng thương (vệt sáng ngọc theo mũi thương), khiên binh vung kiếm
+    (cung kiếm sáng), vòng sáng trắng ở tâm, tia chí mạng, đại tướng chỉ kích.
+ 6. Binh Hồn Quy Nhất (9.8-12.3s): binh tan dần, mỗi binh hóa thành dòng sáng ngọc - vàng uốn cong bay lên đổ vào
+    ngực đại tướng; cầu binh hồn (trắng + vàng + ngọc) lớn dần ở ngực pháp tướng, thỉnh thoảng có tia sét nhỏ; đại tướng
+    tan đi và pháp tướng hiện dần ngay chỗ đó.
+ 7. Thiên Binh Pháp Tướng (10.3-14.5s): pháp tướng khổng lồ (cao ~11.5 block) mọc từ chỗ đại tướng, giáp vàng,
+    ngọc quang xanh, phía sau đầu có pháp luân (2 vòng + 8 nan hoa quay), linh khí vàng - ngọc cuộn dưới chân.
+    Giơ kích ra sau (giây 10.8-11.7), chém xuống (giây 11.9-12.3), vệt chém sáng. Giây 12.3: kích đập đất tại tâm trận -
+    4 vòng sóng xung kích (trắng, vàng, ngọc, đỏ), cột sáng xoắn ốc cao 12 block, 12 tia sáng dài 11 block, 40 mảnh đậu
+    vàng bắn tung theo cung, nổ lớn, hạt Totem; sau đó mưa đậu vàng rơi xuống, pháp tướng tan dần.
+
+ÂM THANH (xếp lớp từ âm gốc Minecraft + giọng đọc)
+ - Ngưng đậu: cộng hưởng ametit + chuông tinh thể tăng dần + tiếng đậu lách cách (kinh nghiệm), evoker niệm chú.
+ - Tát đậu: vung gió, tiếng đậu rơi lách cách từng hạt (cao độ khác nhau), chuông ametit khi chạm đất, tiếng cỏ mọc,
+   giáp sắt/giáp xích khi binh hiện hình.
+ - Đại tướng: chuông + sonic nạp + rồng gầm trầm, giáp netherite + đe.
+ - Hành quân: tù và chiến (event.raid.horn), trống trận (note_block basedrum + bass + snare) dồn nhịp, bước chân golem + giáp xích.
+ - Tiễn vũ: nỏ + cung bắn, tên trúng + chuông; Thương xung: đòn mạnh + đinh ba trúng + golem đánh + chuông.
+ - Binh hồn quy nhất: sonic nạp, rồng gầm, neo hồi sinh, beacon ambient tăng dần.
+ - Pháp tướng: evoker triệu hồi + end portal + beacon (hiện hình), đinh ba thu về + rồng vỗ cánh (giơ kích),
+   riptide + vung kiếm (chém); đập đất: nổ lớn + dragon fireball + búa đập đất + sấm + chuông cộng hưởng + sonic boom + đe.
+GIỌNG ĐỌC (4 câu, slot đã gắn; ĐÃ LỒNG GIỌNG tdtb_l1..l4.ogg, xem mục CẬP NHẬT GIỌNG cuối file)
+ Phong cách VƯƠNG LÂM (Tiên Nghịch): lạnh lùng, trầm ổn, nói chậm, chữ cuối câu 4 rơi đúng cú chém.
+ Câu 1 (giây 0.0):  灵豆为引！          (Língdòu wéi yǐn!)            - lúc quả cầu linh đậu hình thành
+ Câu 2 (giây 1.5):  撒豆成兵！          (Sǎ dòu chéng bīng!)          - "兵" rơi lúc đậu chạm đất, binh hiện hình
+ Câu 3 (giây 4.8):  豆化天兵，列阵！    (Dòu huà tiānbīng, liè zhèn!) - lúc quân đã hiện đủ, sắp hành quân
+ Câu 4 (giây 9.7):  兵锋所指，神魔皆退！ (Bīngfēng suǒ zhǐ, shénmó jiē tuì!) - "退" rơi đúng cú chém của pháp tướng (12.3s)
+ Các mốc trên (V_L1 = 0, V_L2 = 30, V_L3 = 96, V_L4 = 194 tick) là ƯỚC TÍNH theo độ dài các file giọng chiêu 2.
+ Khi có file thật: chạy script (in ra độ dài từng câu) rồi chỉnh V_L1..V_L4 ở đầu skill/TatDauThanhBinh.java sao cho
+ các câu không đè nhau.
+ TẠO GIỌNG (Termux, tại thư mục gốc dự án):  bash tools/make_voice_tdtb.sh
+   (cần pkg install ffmpeg python python-numpy scipy ; pip install edge-tts)
+ Hoặc gửi 4 file gốc tdtb_l1..l4.ogg (mono) để mình xử lý và xếp lịch như chiêu 2.
+ Lưu ý: giọng là mô phỏng PHONG CÁCH bằng giọng AI, không phải giọng thật của diễn viên lồng tiếng
+ và không cắt tiếng từ phim (vướng bản quyền, và môi trường mình không có file phim).
+
+THÔNG SỐ CÂN BẰNG: đầu file skill/TatDauThanhBinh.java (RANGE, MIN_DIST, R_*, DMG_*, SLOW_TICKS, GIANT_SCALE,
+ SOLDIER_PERIOD, T_*, V_L*)
+NẶNG MÁY: trung bình ~470 hạt/tick, đỉnh ~1100 hạt/tick (giây 7-9, lúc quân hành quân + tên bay) - gần bằng
+ chiêu 3 (đỉnh ~1360). Máy yếu: tăng SOLDIER_PERIOD (5 -> 6 hoặc 7) hoặc giảm số tên mỗi loạt.
+
+FILE LIÊN QUAN
+ skill/TatDauThanhBinh.java (MỚI), fx/Warrior.java (MỚI - bộ vẽ linh binh: khiên, thương, cung, đại tướng/pháp tướng)
+ skill/Combat.java (thêm hàm slowArea làm chậm khu vực), skill/Skills.java (đăng ký chiêu thứ 4)
+ ModSounds.java (slot VOICE_TDTB_L1..L4), assets/tutien/sounds.json (khai báo giọng)
+ assets/tutien/sounds/voice/tdtb_l1..l4.ogg (tạm im lặng), tools/make_voice_tdtb.sh (MỚI)
+ Không sửa: Fx.java, Snd.java, Timeline(s).java, các chiêu 1-3.
+
+---------------------------------------------------------------------
+ KIỂM TRA CHIÊU 4 (trước khi giao)
+---------------------------------------------------------------------
+ 1. Biên dịch thử các file mới (Warrior, TatDauThanhBinh, Combat, ModSounds) với bộ khai báo API Minecraft giả: KHÔNG lỗi cú pháp/kiểu.
+ 2. Chạy mô phỏng đủ 290 tick với kẻ địch giả đứng ở tâm: không lỗi, kết thúc đúng tick 290; làm chậm 1 lần,
+    sát thương theo đúng thứ tự 3.5 x3, 3.0 x3, 26 -> tổng 45.5 (khớp bảng trên); không có hạt NaN.
+ 3. CHƯA thể biên dịch với Minecraft thật và chạy trong game (môi trường mình không tải được Minecraft).
+    Hàm mới dùng của Minecraft: BlockState.getCollisionShape(world, pos).isEmpty() (tìm mặt đất, bỏ qua cỏ/hoa)
+    và các hạt TOTEM_OF_UNDYING, CRIT, CLOUD, SWEEP_ATTACK. Nếu build báo "cannot find symbol", gửi log để sửa.
+ 4. Âm thanh gốc dùng id có thể khác tên ở bản 1.21.11 (vd item.armor.equip_iron): id sai sẽ im lặng, không gây lỗi.
+
+TRẠNG THÁI (cả 4 chiêu): đã viết xong mã, cả 4 chiêu đã lồng giọng,
+CHƯA biên dịch/chạy thử trong game. Nếu build báo lỗi tên hàm, gửi log để sửa.
+
+---------------------------------------------------------------------
+ CẬP NHẬT GIỌNG CHIÊU 3 + CHIÊU 4 (đồng bộ phong cách chiêu 1, 2)
+---------------------------------------------------------------------
+Lỗi đã fix: chiêu 3 (Phật Nộ Hỏa Liên) và chiêu 4 (Tát Đậu Thành Binh) im lặng vì file giọng là file tạm.
+Nguyên nhân: chưa có file giọng thật (pnhl_l1..l4.ogg, tdtb_l1..l4.ogg là file im lặng giữ chỗ).
+Đã làm: dùng 8 file giọng gốc edge-tts (zh-CN-YunjianNeural) bạn gửi, xử lý bằng tools/voice_process.py
+ preset "vuonglam" - cùng preset với chiêu 1, 2: hạ 2 nửa cung, nói chậm 10%, sub trầm, bớt âm cao,
+ nén, vang ngắn, tiếng đập tiết chế ở đầu câu (nặng dần, câu 4 nặng nhất); mono 44.1kHz, đỉnh -0.7..-0.8 dB.
+ File gốc đã lưu vào voice_raw/. Hiệu ứng, sát thương KHÔNG đổi.
+
+Độ dài mỗi file sau xử lý (giây, gồm đuôi vang + tiếng đập): 
+ Chiêu 3: 3.56 / 4.25 / 4.97 / 3.79   (lời nói thực ~2.65 / 3.35 / 4.07 / 2.89)
+ Chiêu 4: 3.57 / 3.66 / 4.32 / 4.94   (lời nói thực ~2.68 / 2.76 / 3.43 / 4.04)
+
+Lịch phát giọng mới (chỉ đổi hằng số V_L1..V_L4, tick):
+ Chiêu 3 (PhatNoHoaLien.java): V_L1=0, V_L2=46, V_L3=100, V_L4=180
+   Câu 1 giây 0.0 | Câu 2 giây 2.3 | Câu 3 giây 5.0 (kịp đợt Hoa Nộ đầu tiên, "焚尽八荒" rơi gần lúc bạo)
+   Câu 4 giây 9.0 (tiếng đập đầu câu trùng Hỏa Liên Bạo giây 8.8)
+   Các câu chồng nhau tối đa ~0.65 giây ở phần đuôi vang (tổng 4 câu dài hơn thời gian trước lúc bạo nên không thể tách hẳn).
+ Chiêu 4 (TatDauThanhBinh.java): V_L1=0, V_L2=51, V_L3=104, V_L4=170
+   Câu 1 giây 0.0 | Câu 2 giây 2.55 (hạt đậu chạm đất, binh hiện hình) | Câu 3 giây 5.2 (quân đã đủ, sắp hành quân)
+   Câu 4 giây 8.5 ("退" rơi khoảng giây 12.3-12.5, đúng lúc Pháp Tướng bổ kích T_SLAM=246)
+   Các câu chồng nhau tối đa ~0.15 giây.
+
+File đã sửa: skill/PhatNoHoaLien.java, skill/TatDauThanhBinh.java, SKILL_LOG.txt
+File giọng: assets/tutien/sounds/voice/pnhl_l1..l4.ogg, tdtb_l1..l4.ogg (đã xử lý), voice_raw/pnhl_*, tdtb_* (gốc)
+Chưa thể nghe thử trong game từ phía mình: nếu câu nào bị lệch nhịp, chỉnh V_L1..V_L4 (tick = giây x 20).

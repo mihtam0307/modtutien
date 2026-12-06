@@ -1,0 +1,146 @@
+{
+  "voice.chu_thien_tu_cuc.l1": {
+    "subtitle": "subtitles.tutien.voice",
+    "sounds": [
+      {
+        "name": "tutien:voice/cttc_l1",
+        "volume": 1.0
+      }
+    ]
+  },
+  "voice.chu_thien_tu_cuc.l2": {
+    "subtitle": "subtitles.tutien.voice",
+    "sounds": [
+      {
+        "name": "tutien:voice/cttc_l2",
+        "volume": 1.0
+      }
+    ]
+  },
+  "voice.chu_thien_tu_cuc.l3": {
+    "subtitle": "subtitles.tutien.voice",
+    "sounds": [
+      {
+        "name": "tutien:voice/cttc_l3",
+        "volume": 1.0
+      }
+    ]
+  },
+  "voice.chu_thien_tu_cuc.l4": {
+    "subtitle": "subtitles.tutien.voice",
+    "sounds": [
+      {
+        "name": "tutien:voice/cttc_l4",
+        "volume": 1.0
+      }
+    ]
+  },
+  "voice.van_kiem_quy_tong.l1": {
+    "subtitle": "subtitles.tutien.voice",
+    "sounds": [
+      {
+        "name": "tutien:voice/vkqt_l1",
+        "volume": 1.0
+      }
+    ]
+  },
+  "voice.van_kiem_quy_tong.l2": {
+    "subtitle": "subtitles.tutien.voice",
+    "sounds": [
+      {
+        "name": "tutien:voice/vkqt_l2",
+        "volume": 1.0
+      }
+    ]
+  },
+  "voice.van_kiem_quy_tong.l3": {
+    "subtitle": "subtitles.tutien.voice",
+    "sounds": [
+      {
+        "name": "tutien:voice/vkqt_l3",
+        "volume": 1.0
+      }
+    ]
+  },
+  "voice.van_kiem_quy_tong.l4": {
+    "subtitle": "subtitles.tutien.voice",
+    "sounds": [
+      {
+        "name": "tutien:voice/vkqt_l4",
+        "volume": 1.0
+      }
+    ]
+  },
+  "voice.phat_no_hoa_lien.l1": {
+    "subtitle": "subtitles.tutien.voice",
+    "sounds": [
+      {
+        "name": "tutien:voice/pnhl_l1",
+        "volume": 1.0
+      }
+    ]
+  },
+  "voice.phat_no_hoa_lien.l2": {
+    "subtitle": "subtitles.tutien.voice",
+    "sounds": [
+      {
+        "name": "tutien:voice/pnhl_l2",
+        "volume": 1.0
+      }
+    ]
+  },
+  "voice.phat_no_hoa_lien.l3": {
+    "subtitle": "subtitles.tutien.voice",
+    "sounds": [
+      {
+        "name": "tutien:voice/pnhl_l3",
+        "volume": 1.0
+      }
+    ]
+  },
+  "voice.phat_no_hoa_lien.l4": {
+    "subtitle": "subtitles.tutien.voice",
+    "sounds": [
+      {
+        "name": "tutien:voice/pnhl_l4",
+        "volume": 1.0
+      }
+    ]
+  },
+  "voice.tat_dau_thanh_binh.l1": {
+    "subtitle": "subtitles.tutien.voice",
+    "sounds": [
+      {
+        "name": "tutien:voice/tdtb_l1",
+        "volume": 1.0
+      }
+    ]
+  },
+  "voice.tat_dau_thanh_binh.l2": {
+    "subtitle": "subtitles.tutien.voice",
+    "sounds": [
+      {
+        "name": "tutien:voice/tdtb_l2",
+        "volume": 1.0
+      }
+    ]
+  },
+  "voice.tat_dau_thanh_binh.l3": {
+    "subtitle": "subtitles.tutien.voice",
+    "sounds": [
+      {
+        "name": "tutien:voice/tdtb_l3",
+        "volume": 1.0
+      }
+    ]
+  },
+  "voice.tat_dau_thanh_binh.l4": {
+    "subtitle": "subtitles.tutien.voice",
+    "sounds": [
+      {
+        "name": "tutien:voice/tdtb_l4",
+        "volume": 1.0
+      }
+    ]
+  }
+}
